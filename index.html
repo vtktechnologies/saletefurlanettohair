@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salete Furlanetto | Hair Stylist & Maquiadora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Monsieur+La+Douceur&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="brand-logo">
+                Salete Furlanetto <span class="logo-subtitle">Hair Stylist</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home">Início</a>
+                <a href="#servicos">Especialidades</a>
+                <a href="#instagram">Galeria</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="header-cta">
+                <a href="https://api.whatsapp.com/send?phone=5545999999999&text=Olá%20Salete,%20gostaria%20de%20agendar%20um%20horário!" target="_blank" class="btn-whatsapp small">
+                    <i class="fab fa-whatsapp"></i> Agendar
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">Beleza & Sofisticação</span>
+            <h1 class="hero-title">Salete Furlanetto</h1>
+            <p class="hero-description">Realçando a sua beleza natural através de cortes exclusivos, colorações impecáveis e maquilhagens de alta definição para momentos inesquecíveis.</p>
+            <a href="https://api.whatsapp.com/send?phone=5545999999999&text=Olá%20Salete,%20gostaria%20de%20consultar os%20serviços%20e%20preços." target="_blank" class="btn-whatsapp large">
+                <i class="fab fa-whatsapp"></i> Consultar Serviços
+            </a>
+        </div>
+    </section>
+
+    <section id="servicos" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Pilares</h2>
+                <p>Serviços premium executados com excelência e produtos de alta qualidade.</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <div class="slide-card">
+                            <img src="images/image1.png">
+                            <div class="slide-caption">
+                                <h3>Cortes Exclusivos</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-card">
+                            <img src="images/image2.png">
+                            <div class="slide-caption">
+                                <h3>Mechas & Coloração</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-card">
+                            <img src="images/image3.png">
+                            <div class="slide-caption">
+                                <h3>Maquiagem HD</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-card">
+                            <img src="images/image4.png">
+                            <div class="slide-caption">
+                                <h3>Penteados Sociais</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-card">
+                            <img src="images/image5.png">
+                            <div class="slide-caption">
+                                <h3>Tratamentos Capilares</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn prev" id="prevBtn" aria-label="Slide anterior"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn" aria-label="Próximo slide"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="instagram" class="instagram-section">
+        <div class="instagram-content">
+            <i class="fab fa-instagram insta-icon"></i>
+            <h2>Acompanhe o meu trabalho</h2>
+            <p>Siga-nos no Instagram para transformações diárias, inspirações e novidades exclusivas do salão.</p>
+            <a href="https://www.instagram.com/saletefurlanettohairstylist/" target="_blank" class="btn-instagram">
+                @saletefurlanettohairstylist
+            </a>
+        </div>
+    </section>
+
+    <section id="contato" class="contact-section">
+        <div class="container grid-contact">
+            <div class="contact-block map-block">
+                <h3>Onde Estamos</h3>
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1808.174401679523!2d-53.4548766!3d-24.9882611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f3d56fa28c4833%3A0xeda16becb4f46f19!2sSalete%20Furlanetto!5e0!3m2!1sen!2sbr!4v1780344155452!5m2!1sen!2sbr" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="address-details">
+                    <p><i class="fas fa-map-marker-alt"></i>R. Israel da Vigo Silveira, 197 - Nova Cidade, Cascavel - PR</p>
+                </div>
+            </div>
+
+            <div class="contact-block info-block">
+                <h3>Atendimento</h3>
+                <div class="schedule-box">
+                    <p class="schedule-title"><i class="far fa-clock"></i> Horário de Funcionamento</p>
+                    <p class="schedule-days">TERÇA A SÁBADO</p>
+                    <p class="schedule-hours">Das 09:00 às 19:00</p>
+                </div>
+                <div class="services-alert">
+                    <p class="alert-title"><i class="fas fa-magic"></i> Serviços Disponíveis</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Cabeleireira Especialista</li>
+                        <li><i class="fas fa-check"></i> Maquiadora Profissional</li>
+                        <li><i class="fas fa-check"></i> Produção de Noivas e Festas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Salete Furlanetto Hair Stylist. Todos os direitos reservados. Desenvolvido com sofisticação.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
