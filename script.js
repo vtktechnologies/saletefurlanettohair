@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
+// Alterado para 'load' para garantir que as imagens já tenham largura real antes do cálculo
+window.addEventListener('load', () => {
     
     // ==========================================================================
     // MENU RESPONSIVO MOBILE
@@ -6,34 +7,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
 
-    menuToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        const icon = menuToggle.querySelector('i');
-        if (navMenu.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        }
-    });
-
-    // Fecha o menu dinamicamente ao clicar em qualquer item de navegação
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            menuToggle.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
         });
-    });
+
+        // Fecha o menu dinamicamente ao clicar em qualquer item de navegação
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                if (icon) icon.classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    }
 
     // ==========================================================================
-    // LÓGICA DO CARROSSEL DE ALTA PERFORMANCE
+    // LÓGICA DO CARROSSEL DE ALTA PERFORMANCE (CORRIGIDO)
     // ==========================================================================
     const track = document.getElementById('carouselTrack');
-    const slides = Array.from(track.children);
     const nextButton = document.getElementById('nextBtn');
     const prevButton = document.getElementById('prevBtn');
     
+    // Proteção preventiva caso os elementos sumam do HTML
+    if (!track || !nextButton || !prevButton) return;
+
+    const slides = Array.from(track.children);
+    if (slides.length === 0) return;
+
     let currentIndex = 0;
     let autoPlayTimer;
 
@@ -54,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentIndex > maxIndex) currentIndex = 0;
         if (currentIndex < 0) currentIndex = maxIndex;
 
+        // Agora que o site deu 'load', a largura nunca será 0
         const slideWidth = slides[0].getBoundingClientRect().width;
         const amountToMove = currentIndex * slideWidth;
         
@@ -86,17 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoPlay();
     }
 
-    // Evento de Resize (Reajusta o alinhamento das imagens caso mude a orientação)
+    // Evento de Resize (Reajusta o alinhamento das imagens)
     window.addEventListener('resize', () => {
-        // Debounce simples para evitar sobrecarga no processamento do evento resize
         clearTimeout(window.resizeTimer);
         window.resizeTimer = setTimeout(() => {
             moveCarousel();
         }, 100);
     });
 
-    // Inicialização do Carrossel
+    // Inicialização segura do Carrossel
+    moveCarousel();
     startAutoPlay();
-    // Executa uma vez no início para alinhar o posicionamento correto
-    setTimeout(moveCarousel, 200);
 });

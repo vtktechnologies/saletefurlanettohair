@@ -33,6 +33,8 @@ body {
     font-family: 'Montserrat', sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
+    /* Compensação da altura do header fixo para não quebrar cálculos do JS */
+    padding-top: 75px; 
 }
 
 .container {
@@ -146,28 +148,28 @@ a {
 }
 
 /* ==========================================================================
-   SEÇÃO HERO (PARALLAX EFFECT)
-   ========================================================================== */
-/* ==========================================================================
-   SEÇÃO HERO (RESOLVIDO: BLOCO ÚNICO)
+   SEÇÃO HERO (RESOLVIDO: BLOCO ÚNICO E LOCAL)
    ========================================================================== */
 .hero-section {
     position: relative;
-    height: 100vh;
-    min-height: 600px;
+    height: calc(100vh - 75px);
+    min-height: 550px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     
-    /* 1. O gradiente escuro garante o contraste dos textos brancos.
-       2. O url local carrega a imagem da sua pasta interna. */
+    /* Gradiente + Imagem Local */
     background-image: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.85)), 
                       url('images/hero-banner.jpg');
     
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    
+    background-attachment: fixed; 
+    
+    z-index: 1;
 }
 
 .hero-content {
@@ -204,11 +206,16 @@ a {
 }
 
 /* ==========================================================================
-   SEÇÃO DE PRODUTOS / GALERIA (CARROSSEL)
+   SEÇÃO DE PRODUTOS / GALERIA (CARROSSEL PROTEGIDO)
    ========================================================================== */
 .services-section {
+    position: relative;
     padding: 100px 0;
     background-color: var(--bg-dark-secondary);
+    z-index: 5;
+    /* Criação de contexto 3D para isolar e destravar a renderização do slider */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
 }
 
 .section-header {
@@ -270,7 +277,6 @@ a {
 
 .slide-caption {
     padding: 20px;
-    /* Borda lateral na cor da marca conforme diretriz */
     border-left: 4px solid var(--brand-pink); 
 }
 
@@ -519,11 +525,13 @@ a {
     }
 
     .header-cta {
-        display: none; /* Otimização de espaço no mobile */
+        display: none;
     }
 
     .hero-section {
-        background-attachment: scroll; /* Desativa paralaxe pesado em dispositivos móveis */
+        height: auto;
+        padding: 100px 0;
+        background-attachment: scroll; 
     }
 
     .hero-title {
